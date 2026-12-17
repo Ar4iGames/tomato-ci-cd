@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Томат — учебный статический сайт с автоматической проверкой и публикацией через GitHub Actions и GitHub Pages.">
+  <title>Томат — сайт, который деплоится сам</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#top" aria-label="Томат — в начало страницы">томат<span>.</span></a>
+    <div class="release" aria-label="Текущая версия сайта">
+      <span class="release__dot"></span>
+      release <strong data-version>1.0.0</strong>
+    </div>
+    <a class="topbar__link" href="https://github.com/Ar4iGames/tomato-ci-cd" target="_blank" rel="noopener">Исходный код ↗</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="kicker"><span></span> Учебный проект · CI/CD</p>
+        <h1>Спелый код.<br><em>Живой сайт.</em></h1>
+        <p class="hero__lead">Томат — небольшой статический сайт, который проверяется, собирается и публикуется автоматически при каждом push в ветку <code>main</code>.</p>
+        <div class="hero__actions">
+          <a class="btn btn--red" href="#pipeline">Как это работает <span>↓</span></a>
+          <a class="btn btn--line" href="#release">Что нового</a>
+        </div>
+      </div>
+
+      <div class="hero__art" aria-hidden="true">
+        <div class="orbit orbit--one"></div>
+        <div class="orbit orbit--two"></div>
+        <div class="sticker sticker--green">build<br><b>passing</b></div>
+        <div class="sticker sticker--yellow">deploy<br><b>ready</b></div>
+        <svg class="tomato-art" viewBox="0 0 520 500" role="img" aria-label="Стилизованный спелый томат">
+          <defs>
+            <radialGradient id="body" cx="35%" cy="28%" r="80%">
+              <stop offset="0" stop-color="#ff8a55"/>
+              <stop offset=".35" stop-color="#f45132"/>
+              <stop offset="1" stop-color="#b6201f"/>
+            </radialGradient>
+            <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3c8e63"/>
+              <stop offset="1" stop-color="#1c5a41"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="260" cy="440" rx="170" ry="20" fill="#203d31" opacity=".22"/>
+          <path d="M259 114c-7-45 7-74 43-95" fill="none" stroke="#245d45" stroke-width="18" stroke-linecap="round"/>
+          <path d="M259 135C157 112 89 155 76 249c-11 94 44 180 181 186 139-3 198-84 188-186-8-99-92-133-186-114Z" fill="url(#body)"/>
+          <path d="M142 201c19-42 62-63 113-60" fill="none" stroke="#ffb28d" stroke-width="15" stroke-linecap="round" opacity=".67"/>
+          <path d="M260 139c-31-38-84-49-124-35 33 12 59 31 84 52-41-11-84 2-113 25 42-2 78 7 113 22 23-29 67-45 124-35-34-11-71-7-101 6 32-32 70-53 112-57-39-23-82-8-95 22Z" fill="url(#leaf)"/>
+          <path d="M271 131c13-28 39-41 72-44-12 26-35 46-64 58Z" fill="#4da875"/>
+          <circle cx="151" cy="329" r="29" fill="#8e181b" opacity=".2"/>
+          <circle cx="376" cy="256" r="46" fill="#ff8260" opacity=".22"/>
+          <path d="M360 369c36-43 49-92 42-140" fill="none" stroke="#ffb091" stroke-width="10" stroke-linecap="round" opacity=".4"/>
+        </svg>
+        <div class="orbit-label orbit-label--a">git push</div>
+        <div class="orbit-label orbit-label--b">actions</div>
+        <div class="orbit-label orbit-label--c">pages</div>
+      </div>
+    </section>
+
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon__track"><span>COMMIT</span><b>→</b><span>CHECK</span><b>→</b><span>DEPLOY</span><b>→</b><span>COMMIT</span><b>→</b><span>CHECK</span><b>→</b><span>DEPLOY</span><b>→</b><span>COMMIT</span><b>→</b><span>CHECK</span><b>→</b><span>DEPLOY</span><b>→</b></div>
+    </div>
+
+    <section class="pipeline" id="pipeline" aria-labelledby="pipeline-title">
+      <div class="section-head">
+        <p class="kicker kicker--dark"><span></span> Пайплайн выпуска</p>
+        <h2 id="pipeline-title">Три шага <em>до урожая</em></h2>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step__number">01</span>
+          <div class="step__icon step__icon--code" aria-hidden="true">&lt;/&gt;</div>
+          <h3>Коммит</h3>
+          <p>Изменение попадает в <code>main</code>. GitHub Actions получает событие <code>push</code> и запускает workflow.</p>
+          <span class="step__tag">git push</span>
+        </article>
+        <article class="step">
+          <span class="step__number">02</span>
+          <div class="step__icon step__icon--check" aria-hidden="true">✓</div>
+          <h3>Проверка</h3>
+          <p>Задание <code>quality</code> проверяет структуру HTML, ссылки, ресурсы, CSS и отсутствие заглушек.</p>
+          <span class="step__tag">python · 0 зависимостей</span>
+        </article>
+        <article class="step">
+          <span class="step__number">03</span>
+          <div class="step__icon step__icon--rocket" aria-hidden="true">↑</div>
+          <h3>Деплой</h3>
+          <p>После успешной проверки артефакт отправляется в GitHub Pages. Сайт обновляется без ручной сборки.</p>
+          <span class="step__tag">github-pages</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="release-notes" id="release" aria-labelledby="release-title">
+      <div class="release-notes__card">
+        <p class="kicker kicker--light"><span></span> Журнал выпуска</p>
+        <h2 id="release-title">Версия <em data-version>1.0.0</em></h2>
+        <p data-release-message>Базовый выпуск: статическая страница, трёхшаговый пайплайн и автоматическая публикация на GitHub Pages.</p>
+        <ul class="release-notes__list" data-release-list>
+          <li>Семантическая разметка и адаптивная вёрстка</li>
+          <li>Проверка качества до публикации</li>
+          <li>Публикация после каждого push в main</li>
+        </ul>
+      </div>
+      <div class="release-notes__aside">
+        <p class="big-status"><span></span> workflow&nbsp;online</p>
+        <blockquote>«Хороший релиз — тот, который можно повторить одной командой».</blockquote>
+        <a href="https://github.com/Ar4iGames/tomato-ci-cd/actions" target="_blank" rel="noopener">Открыть журнал Actions ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo logo--light" href="#top">томат<span>.</span></a>
+    <p>Учебный проект по информатике · Писанов А. И., гр. 4629 · 2026</p>
+    <p class="footer__status"><span></span> deploy on push</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
