@@ -55,6 +55,15 @@ class TestQualityGate(unittest.TestCase):
         with self.assertRaisesRegex(check_site.SiteCheckError, "скобки"):
             check_site.run_checks(self.root)
 
+    def test_inconsistent_versions_are_reported(self) -> None:
+        index = self.root / "index.html"
+        index.write_text(
+            index.read_text(encoding="utf-8").replace("release <strong data-version>1.1.0", "release <strong data-version>9.9.9", 1),
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(check_site.SiteCheckError, "верси"):
+            check_site.run_checks(self.root)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

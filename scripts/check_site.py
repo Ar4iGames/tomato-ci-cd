@@ -128,6 +128,14 @@ def run_checks(root: Path) -> list[str]:
         raise SiteCheckError("не задан заголовок страницы")
     completed.append("Метаданные: язык, UTF-8, viewport, description и title")
 
+    versions = {
+        value.strip()
+        for value in re.findall(r"<[^>]*data-version[^>]*>([^<]+)<", html)
+    }
+    if len(versions) != 1:
+        raise SiteCheckError("версия выпуска должна быть согласована во всех элементах data-version")
+    completed.append(f"Версия выпуска: единое значение {next(iter(versions))} во всех элементах")
+
     stylesheets = [item.get("href", "") for item in by_tag.get("link", []) if item.get("rel") == "stylesheet"]
     if "style.css" not in stylesheets:
         raise SiteCheckError("index.html не подключает style.css")

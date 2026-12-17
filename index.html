@@ -13,7 +13,7 @@
     <a class="logo" href="#top" aria-label="Томат — в начало страницы">томат<span>.</span></a>
     <div class="release" aria-label="Текущая версия сайта">
       <span class="release__dot"></span>
-      release <strong data-version>1.0.0</strong>
+      release <strong data-version>1.1.0</strong>
     </div>
     <a class="topbar__link" href="https://github.com/Ar4iGames/tomato-ci-cd" target="_blank" rel="noopener">Исходный код ↗</a>
   </header>
@@ -22,7 +22,7 @@
     <section class="hero">
       <div class="hero__copy">
         <p class="kicker"><span></span> Учебный проект · CI/CD</p>
-        <h1>Спелый код.<br><em>Живой сайт.</em></h1>
+        <h1>Спелый код.<br><em>В облаке.</em></h1>
         <p class="hero__lead">Томат — небольшой статический сайт, который проверяется, собирается и публикуется автоматически при каждом push в ветку <code>main</code>.</p>
         <div class="hero__actions">
           <a class="btn btn--red" href="#pipeline">Как это работает <span>↓</span></a>
@@ -100,12 +100,12 @@
     <section class="release-notes" id="release" aria-labelledby="release-title">
       <div class="release-notes__card">
         <p class="kicker kicker--light"><span></span> Журнал выпуска</p>
-        <h2 id="release-title">Версия <em data-version>1.0.0</em></h2>
-        <p data-release-message>Базовый выпуск: статическая страница, трёхшаговый пайплайн и автоматическая публикация на GitHub Pages.</p>
+        <h2 id="release-title">Версия <em data-version>1.1.0</em></h2>
+        <p data-release-message>Выпуск 1.1: сайт обновлён автоматически после push. В журнал добавлены результат quality gate и свидетельство успешной публикации.</p>
         <ul class="release-notes__list" data-release-list>
-          <li>Семантическая разметка и адаптивная вёрстка</li>
-          <li>Проверка качества до публикации</li>
-          <li>Публикация после каждого push в main</li>
+          <li>Деплой запускается только после успешного quality gate</li>
+          <li>Статус-бейдж workflow отображается в README</li>
+          <li>Версия 1.1.0 опубликована автоматически после push</li>
         </ul>
       </div>
       <div class="release-notes__aside">
